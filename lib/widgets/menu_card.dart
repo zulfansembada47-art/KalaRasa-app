@@ -18,10 +18,19 @@ class MenuCard extends StatelessWidget {
     this.onQuantityChanged,
   });
 
+  static const _foto = {
+    'm-1': 'iga',
+    'm-2': 'soto',
+    'm-3': 'nasi',
+    'd-1': 'kopi',
+    'd-2': 'wedang',
+  };
+
   @override
   Widget build(BuildContext context) {
     final isPickerMode = quantity != null && onQuantityChanged != null;
     final qty = quantity ?? 0;
+    final double ukuran = isPickerMode ? 58 : 72;
 
     return Container(
       padding: const EdgeInsets.all(12),
@@ -35,21 +44,25 @@ class MenuCard extends StatelessWidget {
         ),
       ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Container(
-            width: isPickerMode ? 58 : 72,
-            height: isPickerMode ? 58 : 72,
-            decoration: BoxDecoration(
-              color: AppColors.imagePlaceholder,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Icon(
-              item.kategori == KategoriMenu.makanan
-                  ? Icons.dinner_dining_rounded
-                  : Icons.local_cafe_rounded,
-              color: AppColors.primary.withValues(alpha: 0.45),
-              size: isPickerMode ? 24 : 28,
+          ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: Image.asset(
+              'assets/images/${_foto[item.id]}.jpg',
+              width: ukuran,
+              height: ukuran,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => Container(
+                width: ukuran,
+                height: ukuran,
+                color: AppColors.imagePlaceholder,
+                child: Icon(
+                  item.kategori == KategoriMenu.makanan
+                      ? Icons.dinner_dining_rounded
+                      : Icons.local_cafe_rounded,
+                  color: AppColors.primary,
+                ),
+              ),
             ),
           ),
           const SizedBox(width: 12),
@@ -92,38 +105,32 @@ class MenuCard extends StatelessWidget {
                     const Spacer(),
                     if (!isPickerMode && item.isFavorit)
                       StatusBadge.hijau('Favorit'),
-                    if (isPickerMode)
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          _QtyButton(
-                            icon: Icons.remove_rounded,
-                            filled: false,
-                            enabled: qty > 0,
-                            onTap: qty > 0
-                                ? () => onQuantityChanged!(qty - 1)
-                                : null,
-                          ),
-                          SizedBox(
-                            width: 28,
-                            child: Text(
-                              '$qty',
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                color: AppColors.textPrimary,
-                                fontSize: 13.5,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                          _QtyButton(
-                            icon: Icons.add_rounded,
-                            filled: true,
-                            enabled: true,
-                            onTap: () => onQuantityChanged!(qty + 1),
-                          ),
-                        ],
+                    if (isPickerMode) ...[
+                      _QtyButton(
+                        icon: Icons.remove_rounded,
+                        filled: false,
+                        onTap: qty > 0
+                            ? () => onQuantityChanged!(qty - 1)
+                            : null,
                       ),
+                      SizedBox(
+                        width: 28,
+                        child: Text(
+                          '$qty',
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: AppColors.textPrimary,
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      _QtyButton(
+                        icon: Icons.add_rounded,
+                        filled: true,
+                        onTap: () => onQuantityChanged!(qty + 1),
+                      ),
+                    ],
                   ],
                 ),
               ],
@@ -138,13 +145,11 @@ class MenuCard extends StatelessWidget {
 class _QtyButton extends StatelessWidget {
   final IconData icon;
   final bool filled;
-  final bool enabled;
   final VoidCallback? onTap;
 
   const _QtyButton({
     required this.icon,
     required this.filled,
-    required this.enabled,
     this.onTap,
   });
 
@@ -165,7 +170,7 @@ class _QtyButton extends StatelessWidget {
           size: 15,
           color: filled
               ? Colors.white
-              : (enabled ? AppColors.textPrimary : AppColors.textMuted),
+              : (onTap != null ? AppColors.textPrimary : AppColors.textMuted),
         ),
       ),
     );

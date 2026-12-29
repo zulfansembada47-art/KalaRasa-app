@@ -22,50 +22,83 @@ class ApiService extends ChangeNotifier {
   );
 
   final List<MenuItem> _menuItems = const [
-    MenuItem(
-      id: 'm-1',
-      nama: 'Iga Bakar Maranggi',
-      namaPendek: 'Iga Maranggi',
-      deskripsi: 'Iga sapi panggang bumbu ketumbar dengan sambal tomat segar.',
-      harga: 128000,
-      kategori: KategoriMenu.makanan,
-      isFavorit: true,
-    ),
-    MenuItem(
-      id: 'm-2',
-      nama: 'Soto Betawi Daging',
-      deskripsi:
-          'Kuah santan rempah hangat dengan daging sandung lamur dan emping.',
-      harga: 78000,
-      kategori: KategoriMenu.makanan,
-    ),
-    MenuItem(
-      id: 'm-3',
-      nama: 'Nasi Campur Nusantara',
-      deskripsi:
-          'Rendang daging, sate lilit ayam, urap sayur, dan sambal matah.',
-      harga: 92000,
-      kategori: KategoriMenu.makanan,
-    ),
-    MenuItem(
-      id: 'd-1',
-      nama: 'Es Kopi Gula Aren',
-      namaPendek: 'Es Kopi Aren',
-      deskripsi:
-          'Espresso house blend dengan susu segar dan gula aren organik.',
-      harga: 38000,
-      kategori: KategoriMenu.minuman,
-      isFavorit: true,
-    ),
-    MenuItem(
-      id: 'd-2',
-      nama: 'Wedang Rempah Kala',
-      deskripsi:
-          'Seduhan jahe merah, serai, kayu manis, dan madu hutan hangat.',
-      harga: 32000,
-      kategori: KategoriMenu.minuman,
-    ),
+      
+    MenuItem(id: 'm-1', nama: 'Iga Bakar Maranggi', namaPendek: 'Iga Maranggi', harga: 128000, kategori: KategoriMenu.makanan, isFavorit: true,
+        deskripsi: 'Iga sapi panggang bumbu ketumbar dengan sambal tomat segar.'),
+    MenuItem(id: 'm-2', nama: 'Soto Betawi Daging', harga: 78000, kategori: KategoriMenu.makanan,
+        deskripsi: 'Kuah santan rempah hangat dengan daging sandung lamur dan emping.'),
+    MenuItem(id: 'm-3', nama: 'Nasi Campur Nusantara', harga: 92000, kategori: KategoriMenu.makanan,
+        deskripsi: 'Rendang daging, sate lilit ayam, urap sayur, dan sambal matah.'),
+    MenuItem(id: 'd-1', nama: 'Es Kopi Gula Aren', namaPendek: 'Es Kopi Aren', harga: 38000, kategori: KategoriMenu.minuman, isFavorit: true,
+        deskripsi: 'Espresso house blend dengan susu segar dan gula aren organik.'),
+    MenuItem(id: 'd-2', nama: 'Wedang Rempah Kala', harga: 32000, kategori: KategoriMenu.minuman,
+        deskripsi: 'Seduhan jahe merah, serai, kayu manis, dan madu hutan hangat.'),
+
+    // Makanan
+    MenuItem(id: 'm-4', nama: 'Rawon Buntut', harga: 115000, kategori: KategoriMenu.makanan,
+        deskripsi: 'Buntut sapi empuk berkuah kluwek hitam dengan tauge dan sambal terasi.'),
+    MenuItem(id: 'm-5', nama: 'Rendang Sapi Minang', harga: 98000, kategori: KategoriMenu.makanan,
+        deskripsi: 'Daging sapi dimasak lama dengan santan dan rempah hingga kering meresap.'),
+    MenuItem(id: 'm-6', nama: 'Ayam Betutu Bali', harga: 89000, kategori: KategoriMenu.makanan,
+        deskripsi: 'Ayam berbumbu base genep yang dimasak perlahan, pedas dan wangi.'),
+    MenuItem(id: 'm-7', nama: 'Bebek Goreng Sambal Matah', harga: 95000, kategori: KategoriMenu.makanan,
+        deskripsi: 'Bebek renyah di luar, empuk di dalam, dengan irisan sambal matah.'),
+    MenuItem(id: 'm-8', nama: 'Sate Lilit Bali', harga: 72000, kategori: KategoriMenu.makanan,
+        deskripsi: 'Cincangan ikan berbumbu kelapa yang dililit pada batang serai.'),
+    MenuItem(id: 'm-9', nama: 'Sate Ayam Madura', harga: 65000, kategori: KategoriMenu.makanan,
+        deskripsi: 'Sate ayam bakar arang dengan saus kacang kental dan lontong.'),
+    MenuItem(id: 'm-10', nama: 'Gudeg Yogya', harga: 68000, kategori: KategoriMenu.makanan,
+        deskripsi: 'Nangka muda manis gurih dengan ayam, telur, dan sambal krecek.'),
+    MenuItem(id: 'm-11', nama: 'Nasi Liwet Solo', harga: 62000, kategori: KategoriMenu.makanan,
+        deskripsi: 'Nasi gurih santan dengan ayam suwir, labu siam, dan areh.'),
+    MenuItem(id: 'm-12', nama: 'Nasi Uduk Betawi', harga: 58000, kategori: KategoriMenu.makanan,
+        deskripsi: 'Nasi santan wangi dengan ayam goreng, tempe orek, dan sambal kacang.'),
+    MenuItem(id: 'm-13', nama: 'Ayam Taliwang', harga: 88000, kategori: KategoriMenu.makanan,
+        deskripsi: 'Ayam bakar khas Lombok berlumur sambal cabai dan terasi.'),
+    MenuItem(id: 'm-14', nama: 'Coto Makassar', harga: 75000, kategori: KategoriMenu.makanan,
+        deskripsi: 'Sup daging berkuah kacang dan rempah, disajikan dengan ketupat.'),
+    MenuItem(id: 'm-15', nama: 'Pempek Palembang', harga: 55000, kategori: KategoriMenu.makanan,
+        deskripsi: 'Olahan ikan kenyal dengan kuah cuko asam manis pedas.'),
+    MenuItem(id: 'm-16', nama: 'Gado-Gado Jakarta', harga: 52000, kategori: KategoriMenu.makanan,
+        deskripsi: 'Sayuran rebus, tahu, tempe, dan telur dengan saus kacang.'),
+    MenuItem(id: 'm-17', nama: 'Ikan Bakar Jimbaran', harga: 118000, kategori: KategoriMenu.makanan,
+        deskripsi: 'Ikan segar bakar berbumbu Bali dengan plecing kangkung.'),
+    MenuItem(id: 'm-18', nama: 'Papeda Ikan Kuah Kuning', harga: 85000, kategori: KategoriMenu.makanan,
+        deskripsi: 'Bubur sagu khas Papua dan Maluku dengan ikan berkuah kunyit.'),
+    MenuItem(id: 'm-19', nama: 'Mie Aceh', harga: 64000, kategori: KategoriMenu.makanan,
+        deskripsi: 'Mie tebal berbumbu kari pedas dengan daging sapi dan emping.'),
+    MenuItem(id: 'm-20', nama: 'Konro Bakar Makassar', harga: 135000, kategori: KategoriMenu.makanan,
+        deskripsi: 'Iga sapi bakar berbumbu kluwek dengan saus kacang dan kuah hangat.'),
+
+    // Minuman
+    MenuItem(id: 'd-3', nama: 'Es Cendol', harga: 30000, kategori: KategoriMenu.minuman,
+        deskripsi: 'Cendol pandan dengan santan, gula merah cair, dan es serut.'),
+    MenuItem(id: 'd-4', nama: 'Es Dawet Ayu', harga: 30000, kategori: KategoriMenu.minuman,
+        deskripsi: 'Dawet khas Banjarnegara dengan santan segar dan gula aren.'),
+    MenuItem(id: 'd-5', nama: 'Es Teler', harga: 35000, kategori: KategoriMenu.minuman,
+        deskripsi: 'Alpukat, kelapa muda, dan nangka dengan susu manis.'),
+    MenuItem(id: 'd-6', nama: 'Es Doger', harga: 32000, kategori: KategoriMenu.minuman,
+        deskripsi: 'Es santan merah muda dengan tape, ketan hitam, dan alpukat.'),
+    MenuItem(id: 'd-7', nama: 'Es Campur', harga: 34000, kategori: KategoriMenu.minuman,
+        deskripsi: 'Aneka buah, cincau, dan kolang-kaling dengan sirup dan susu.'),
+    MenuItem(id: 'd-8', nama: 'Es Kelapa Muda', harga: 30000, kategori: KategoriMenu.minuman,
+        deskripsi: 'Air dan daging kelapa muda segar dengan sedikit gula aren.'),
+    MenuItem(id: 'd-9', nama: 'Bajigur', harga: 28000, kategori: KategoriMenu.minuman,
+        deskripsi: 'Minuman hangat Sunda dari santan, gula aren, dan jahe.'),
+    MenuItem(id: 'd-10', nama: 'Bandrek', harga: 28000, kategori: KategoriMenu.minuman,
+        deskripsi: 'Seduhan jahe dan gula merah dengan rempah yang menghangatkan.'),
+    MenuItem(id: 'd-11', nama: 'Wedang Uwuh', harga: 30000, kategori: KategoriMenu.minuman,
+        deskripsi: 'Racikan khas Imogiri dari secang, jahe, cengkih, dan daun pala.'),
+    MenuItem(id: 'd-12', nama: 'Wedang Ronde', harga: 32000, kategori: KategoriMenu.minuman,
+        deskripsi: 'Bola ketan isi kacang dalam kuah jahe hangat.'),
+    MenuItem(id: 'd-13', nama: 'Bir Pletok', harga: 28000, kategori: KategoriMenu.minuman,
+        deskripsi: 'Minuman rempah Betawi tanpa alkohol, merah dari kayu secang.'),
+    MenuItem(id: 'd-14', nama: 'Beras Kencur', harga: 26000, kategori: KategoriMenu.minuman,
+        deskripsi: 'Jamu segar dari beras, kencur, jahe, dan gula aren.'),
+    MenuItem(id: 'd-15', nama: 'Teh Talua', harga: 30000, kategori: KategoriMenu.minuman,
+        deskripsi: 'Teh khas Minang dengan kocokan kuning telur, gula, dan jeruk nipis.'),
   ];
+  
 
   final List<Meja> _daftarMeja = const [
     // Taman
@@ -329,5 +362,35 @@ class ApiService extends ChangeNotifier {
           _reservasiList[idx].copyWith(status: StatusReservasi.dibatalkan);
       notifyListeners();
     }
+  }
+
+  void ubahStatusReservasi(String reservasiId, StatusReservasi status) {
+    final idx = _reservasiList.indexWhere((r) => r.id == reservasiId);
+    if (idx != -1) {
+      _reservasiList[idx] = _reservasiList[idx].copyWith(status: status);
+      notifyListeners();
+    }
+  }
+
+  int hapusReservasi(String reservasiId) {
+    final idx = _reservasiList.indexWhere((r) => r.id == reservasiId);
+    if (idx != -1) {
+      _reservasiList.removeAt(idx);
+      notifyListeners();
+    }
+    return idx;
+  }
+
+  void sisipkanReservasi(int index, Reservasi reservasi) {
+    final safeIndex = index.clamp(0, _reservasiList.length);
+    _reservasiList.insert(safeIndex, reservasi);
+    notifyListeners();
+  }
+
+  Future<void> muatUlangData({
+    Duration delay = const Duration(milliseconds: 700),
+  }) async {
+    await Future.delayed(delay);
+    notifyListeners();
   }
 }

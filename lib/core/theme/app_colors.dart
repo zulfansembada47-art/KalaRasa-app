@@ -4,20 +4,20 @@ class AppColors {
   AppColors._();
 
   // Brand & Primary
-  static const Color primary = Color(0xFF8C3B19);
-  static const Color primaryDark = Color(0xFF6E2C11);
-  static const Color primarySoft = Color(0xFFF6EBE5);
-  static const Color primaryBorderSoft = Color(0xFFDAB7A5);
+static const Color primary = Color(0xFF7D2529);
+static const Color primaryDark = Color(0xFF4A1619);
+static const Color primarySoft = Color(0xFFF8ECEC);
+static const Color primaryBorderSoft = Color(0xFFDDB5B7);
 
   // Backgrounds & Surfaces
-  static const Color background = Color(0xFFFAF7F2);
+  static const Color background = Color(0xFFFFFFFF);
   static const Color surface = Color(0xFFFFFFFF);
-  static const Color surfaceMuted = Color(0xFFF4EFE8);
-  static const Color imagePlaceholder = Color(0xFFEFE7DC);
+  static const Color surfaceMuted = Color(0xFFF6F1F1);
+  static const Color imagePlaceholder = Color(0xFFF0E6E6);
 
   // Borders & Dividers
-  static const Color border = Color(0xFFE7DFD4);
-  static const Color divider = Color(0xFFEFE8DE);
+  static const Color border = Color(0xFFEAE3E3);
+  static const Color divider = Color(0xFFF0EAEA);
 
   // Typography
   static const Color textPrimary = Color(0xFF231710);
