@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/utils/format_rupiah.dart';
@@ -13,37 +14,71 @@ import 'pilih_meja_screen.dart';
 class BuatReservasiScreen extends StatefulWidget {
   final AreaMeja? initialArea;
 
-  const BuatReservasiScreen({
-    super.key,
-    this.initialArea,
-  });
+  const BuatReservasiScreen({super.key, this.initialArea});
 
   @override
   State<BuatReservasiScreen> createState() => _BuatReservasiScreenState();
 }
 
 class _BuatReservasiScreenState extends State<BuatReservasiScreen> {
-  late final List<DateTime> _dates;
   late DateTime _selectedDate;
-  int _jumlahTamu = 4;
   String _selectedJam = '19:00';
+  int _jumlahTamu = 4;
   final _catatanController = TextEditingController();
+  Timer? _timer;
+
+  // 7 hari ke depan, dihitung dari waktu sekarang
+  List<DateTime> get _dates {
+    final now = DateTime.now();
+    return List.generate(7, (i) => DateTime(now.year, now.month, now.day + i));
+  }
+
+  bool _lewat(DateTime tgl, String jam) {
+    final p = jam.split(':');
+    final waktu = DateTime(
+        tgl.year, tgl.month, tgl.day, int.parse(p[0]), int.parse(p[1]));
+    return !waktu.isAfter(DateTime.now());
+  }
+
+  // Pastikan tanggal dan jam yang dipilih belum lewat
+  void _sinkron() {
+    final dates = _dates;
+    if (_selectedDate.isBefore(dates.first)) _selectedDate = dates.first;
+    if (ApiService.jamTersedia.every((j) => _lewat(_selectedDate, j))) {
+      _selectedDate = dates[1];
+    }
+    if (_lewat(_selectedDate, _selectedJam)) {
+      _selectedJam = ApiService.jamTersedia
+          .firstWhere((j) => !_lewat(_selectedDate, j));
+    }
+  }
 
   @override
   void initState() {
     super.initState();
-    final start = DateTime(2026, 12, 10);
-    _dates = List.generate(7, (i) => start.add(Duration(days: i)));
-    _selectedDate = _dates[2]; // Sab, 12 Des 2026
+    _selectedDate = _dates.first;
+    _sinkron();
+    _timer = Timer.periodic(
+      const Duration(seconds: 30),
+      (_) => setState(_sinkron),
+    );
   }
 
   @override
   void dispose() {
+    _timer?.cancel();
     _catatanController.dispose();
     super.dispose();
   }
 
   void _lanjutPilihMeja() {
+    if (_lewat(_selectedDate, _selectedJam)) {
+      setState(_sinkron);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Jam tadi sudah lewat, cek lagi ya.')),
+      );
+      return;
+    }
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => PilihMejaScreen(
@@ -57,6 +92,18 @@ class _BuatReservasiScreenState extends State<BuatReservasiScreen> {
     );
   }
 
+  Widget _judul(String teks) => Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: Text(
+          teks,
+          style: const TextStyle(
+            color: AppColors.textPrimary,
+            fontSize: 14.5,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -64,127 +111,83 @@ class _BuatReservasiScreenState extends State<BuatReservasiScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const ReservationStepHeader(
-              title: 'Buat Reservasi',
-              step: 1,
-            ),
+            const ReservationStepHeader(title: 'Buat Reservasi', step: 1),
             Expanded(
-              child: SingleChildScrollView(
+              child: ListView(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Jumlah Pengunjung',
-                      style: TextStyle(
-                        color: AppColors.textPrimary,
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.w800,
+                children: [
+                  _judul('Jumlah Pengunjung'),
+                  JumlahTamuStepper(
+                    jumlahTamu: _jumlahTamu,
+                    onChanged: (v) => setState(() => _jumlahTamu = v),
+                  ),
+                  const SizedBox(height: 20),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      _judul('Pilih Tanggal'),
+                      Text(
+                        formatBulanTahun(_selectedDate),
+                        style: const TextStyle(
+                          color: AppColors.textSecondary,
+                          fontSize: 12.5,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 10),
-                    JumlahTamuStepper(
-                      jumlahTamu: _jumlahTamu,
-                      onChanged: (val) => setState(() => _jumlahTamu = val),
-                    ),
-                    const SizedBox(height: 20),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text(
-                          'Pilih Tanggal',
-                          style: TextStyle(
-                            color: AppColors.textPrimary,
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w800,
+                    ],
+                  ),
+                  TanggalPicker(
+                    dates: _dates,
+                    selectedDate: _selectedDate,
+                    onSelected: (d) => setState(() {
+                      _selectedDate = d;
+                      _sinkron();
+                    }),
+                  ),
+                  const SizedBox(height: 20),
+                  _judul('Jam Kedatangan'),
+                  GridView.count(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    padding: EdgeInsets.zero,
+                    crossAxisCount: 3,
+                    mainAxisSpacing: 10,
+                    crossAxisSpacing: 10,
+                    childAspectRatio: 2.35,
+                    children: [
+                      for (final jam in ApiService.jamTersedia)
+                        IgnorePointer(
+                          ignoring: _lewat(_selectedDate, jam),
+                          child: Opacity(
+                            opacity: _lewat(_selectedDate, jam) ? 0.35 : 1,
+                            child: JamChip(
+                              jam: jam,
+                              selected: jam == _selectedJam,
+                              onTap: () => setState(() => _selectedJam = jam),
+                            ),
                           ),
                         ),
-                        Text(
-                          formatBulanTahun(_selectedDate),
-                          style: const TextStyle(
-                            color: AppColors.textSecondary,
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Meja ditahan selama 15 menit setelah jam kedatangan.',
+                    style: TextStyle(
+                        color: AppColors.textMuted, fontSize: 11.5),
+                  ),
+                  const SizedBox(height: 20),
+                  _judul('Catatan Khusus (Opsional)'),
+                  TextField(
+                    controller: _catatanController,
+                    maxLines: 2,
+                    decoration: const InputDecoration(
+                      hintText: 'Contoh: Kursi bayi atau perayaan ulang tahun',
                     ),
-                    const SizedBox(height: 10),
-                    TanggalPicker(
-                      dates: _dates,
-                      selectedDate: _selectedDate,
-                      onSelected: (date) =>
-                          setState(() => _selectedDate = date),
-                    ),
-                    const SizedBox(height: 20),
-                    const Text(
-                      'Jam Kedatangan',
-                      style: TextStyle(
-                        color: AppColors.textPrimary,
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    GridView.builder(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: ApiService.jamTersedia.length,
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 3,
-                        mainAxisSpacing: 10,
-                        crossAxisSpacing: 10,
-                        childAspectRatio: 2.35,
-                      ),
-                      itemBuilder: (context, index) {
-                        final jam = ApiService.jamTersedia[index];
-                        return JamChip(
-                          jam: jam,
-                          selected: jam == _selectedJam,
-                          onTap: () => setState(() => _selectedJam = jam),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'Meja ditahan selama 15 menit setelah jam kedatangan.',
-                      style: TextStyle(
-                        color: AppColors.textMuted,
-                        fontSize: 11.5,
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    const Text(
-                      'Catatan Khusus (Opsional)',
-                      style: TextStyle(
-                        color: AppColors.textPrimary,
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    TextField(
-                      controller: _catatanController,
-                      maxLines: 2,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        color: AppColors.textPrimary,
-                      ),
-                      decoration: const InputDecoration(
-                        hintText: 'Contoh: Kursi bayi atau perayaan ulang tahun',
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
-            Container(
+            Padding(
               padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
-              decoration: const BoxDecoration(
-                color: AppColors.background,
-                border: Border(top: BorderSide(color: AppColors.divider)),
-              ),
               child: PrimaryButton(
                 label: 'Lanjut Pilih Meja',
                 trailingIcon: Icons.arrow_forward_rounded,

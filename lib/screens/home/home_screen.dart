@@ -42,7 +42,7 @@ class HomeScreen extends StatelessWidget {
                 Column(
                   children: [
                     _info(Icons.location_on_outlined, 'Alamat',
-                        'Jl. Senopati No. 48, Kebayoran Baru, Jakarta Selatan'),
+                        'Jl. P. Mangkubumi No.52, Gowongan, Kec. Jetis, Kota Yogyakarta, Daerah Istimewa Yogyakarta 55233'),
                     const Divider(),
                     _info(Icons.access_time_rounded, 'Jam Operasional',
                         'Setiap Hari • 10:00 - 22:00 WIB'),
