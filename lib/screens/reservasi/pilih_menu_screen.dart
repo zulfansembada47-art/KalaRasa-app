@@ -9,6 +9,7 @@ import '../../widgets/app_header.dart';
 import '../../widgets/menu_card.dart';
 import '../../widgets/primary_button.dart';
 import 'reservasi_berhasil_screen.dart';
+import 'pembayaran_screen.dart';
 
 class PilihMenuScreen extends StatefulWidget {
   final DateTime tanggal;
@@ -32,10 +33,7 @@ class PilihMenuScreen extends StatefulWidget {
 
 class _PilihMenuScreenState extends State<PilihMenuScreen> {
   int _selectedKategori = 0;
-  final Map<String, int> _quantities = {
-    'm-1': 2,
-    'd-1': 2,
-  };
+  final Map<String, int> _quantities = {};
 
   int get _totalItems => _quantities.values.fold(0, (a, b) => a + b);
 
@@ -54,24 +52,35 @@ class _PilihMenuScreenState extends State<PilihMenuScreen> {
             .where((m) => (_quantities[m.id] ?? 0) > 0)
             .map((m) => ItemPesanan(menu: m, jumlah: _quantities[m.id]!))
             .toList();
+    final total = pesanan.fold(0, (s, i) => s + i.subtotal) +
+        widget.meja.area.biaya;
 
-    final reservasi = ApiService.instance.buatReservasi(
-      tanggal: widget.tanggal,
-      jam: widget.jam,
-      jumlahTamu: widget.jumlahTamu,
-      meja: widget.meja,
-      catatan: widget.catatan,
-      pesananMenu: pesanan,
-    );
-
-    Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute(
-        builder: (_) => ReservasiBerhasilScreen(
-          reservasi: reservasi,
-          isNewBooking: true,
+    void simpan(int dibayar) {
+      final reservasi = ApiService.instance.buatReservasi(
+        tanggal: widget.tanggal,
+        jam: widget.jam,
+        jumlahTamu: widget.jumlahTamu,
+        meja: widget.meja,
+        catatan: widget.catatan,
+        pesananMenu: pesanan,
+        dibayar: dibayar,
+      );
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute(
+          builder: (_) => ReservasiBerhasilScreen(reservasi: reservasi),
         ),
+        (route) => route.isFirst,
+      );
+    }
+
+    if (total == 0) {
+      simpan(0); // tidak ada yang perlu dibayar
+      return;
+    }
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => PembayaranScreen(total: total, onBayar: simpan),
       ),
-      (route) => route.isFirst,
     );
   }
 
@@ -213,7 +222,7 @@ class _PilihMenuScreenState extends State<PilihMenuScreen> {
                           const SizedBox(height: 2),
                           Text(
                             _totalItems > 0
-                                ? '$_totalItems Item Menu'
+                                ? '$_totalItems Item Menu + ruangan'
                                 : 'Pesan di tempat',
                             style: const TextStyle(
                               color: AppColors.textPrimary,
@@ -224,7 +233,7 @@ class _PilihMenuScreenState extends State<PilihMenuScreen> {
                         ],
                       ),
                       Text(
-                        formatRupiah(_totalHarga),
+                        formatRupiah(_totalHarga + widget.meja.area.biaya),
                         style: const TextStyle(
                           color: AppColors.textPrimary,
                           fontSize: 17,

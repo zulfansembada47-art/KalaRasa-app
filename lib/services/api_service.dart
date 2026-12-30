@@ -102,6 +102,23 @@ class ApiService extends ChangeNotifier {
 
   final List<Meja> _daftarMeja = const [
     // Taman
+        // Tambahan Taman
+    Meja(id: 't-06', kode: 'T-06', kapasitas: 2, lokasi: 'Dekat Lampu Taman', area: AreaMeja.taman),
+    Meja(id: 't-07', kode: 'T-07', kapasitas: 2, lokasi: 'Sisi Kolam', area: AreaMeja.taman),
+    Meja(id: 't-08', kode: 'T-08', kapasitas: 4, lokasi: 'Bawah Pohon', area: AreaMeja.taman),
+    Meja(id: 't-09', kode: 'T-09', kapasitas: 6, lokasi: 'Gazebo', area: AreaMeja.taman),
+    Meja(id: 't-10', kode: 'T-10', kapasitas: 8, lokasi: 'Meja Panjang Taman', area: AreaMeja.taman, isWide: true),
+    // Tambahan Indoor
+    Meja(id: 'i-05', kode: 'I-05', kapasitas: 2, lokasi: 'Sisi Jendela', area: AreaMeja.indoor),
+    Meja(id: 'i-06', kode: 'I-06', kapasitas: 2, lokasi: 'Dekat Bar', area: AreaMeja.indoor),
+    Meja(id: 'i-07', kode: 'I-07', kapasitas: 4, lokasi: 'Sofa', area: AreaMeja.indoor),
+    Meja(id: 'i-08', kode: 'I-08', kapasitas: 4, lokasi: 'Sudut Tenang', area: AreaMeja.indoor),
+    Meja(id: 'i-09', kode: 'I-09', kapasitas: 6, lokasi: 'Meja Bundar', area: AreaMeja.indoor),
+    Meja(id: 'i-10', kode: 'I-10', kapasitas: 6, lokasi: 'Meja Keluarga Besar', area: AreaMeja.indoor, isWide: true),
+    // Tambahan Privat
+    Meja(id: 'p-03', kode: 'P-03', kapasitas: 6, lokasi: 'Ruang Jati', area: AreaMeja.privat),
+    Meja(id: 'p-04', kode: 'P-04', kapasitas: 8, lokasi: 'Ruang Meranti', area: AreaMeja.privat),
+    Meja(id: 'p-05', kode: 'P-05', kapasitas: 12, lokasi: 'Ruang Ulin', area: AreaMeja.privat, isWide: true),
     Meja(
       id: 't-01',
       kode: 'T-01',
@@ -330,6 +347,7 @@ class ApiService extends ChangeNotifier {
   }
 
   Reservasi buatReservasi({
+    int dibayar = 0,
     required DateTime tanggal,
     required String jam,
     required int jumlahTamu,
@@ -349,6 +367,7 @@ class ApiService extends ChangeNotifier {
       catatan: catatan.trim(),
       pesananMenu: pesananMenu,
       status: StatusReservasi.terkonfirmasi,
+      dibayar: dibayar,
     );
     _reservasiList.insert(0, baru);
     notifyListeners();

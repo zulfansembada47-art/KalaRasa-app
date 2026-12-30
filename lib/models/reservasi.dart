@@ -37,6 +37,7 @@ class Reservasi {
   final String catatan;
   final List<ItemPesanan> pesananMenu;
   final StatusReservasi status;
+  final int dibayar;
 
   const Reservasi({
     required this.id,
@@ -49,13 +50,18 @@ class Reservasi {
     this.catatan = '',
     this.pesananMenu = const [],
     required this.status,
+    this.dibayar = 0,
   });
 
   int get totalHargaMenu =>
       pesananMenu.fold(0, (sum, item) => sum + item.subtotal);
 
+  int get totalBayar =>
+      totalHargaMenu + meja.area.biaya;
+
   int get totalItemMenu =>
       pesananMenu.fold(0, (sum, item) => sum + item.jumlah);
+  
 
   Reservasi copyWith({
     StatusReservasi? status,
@@ -71,6 +77,7 @@ class Reservasi {
       catatan: catatan,
       pesananMenu: pesananMenu,
       status: status ?? this.status,
+      dibayar: dibayar,
     );
   }
 }

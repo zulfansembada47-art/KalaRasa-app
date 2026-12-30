@@ -275,6 +275,35 @@ class ReservasiBerhasilScreen extends StatelessWidget {
                         ),
                       ),
                     ],
+                    const SizedBox(height: 12),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                    const Text('Biaya ruangan'),
+                    Text(reservasi.meja.area.biayaLabel),
+  ],
+),
+                    const SizedBox(height: 6),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                    const Text(
+                    'Total',
+                    style: TextStyle(fontWeight: FontWeight.w800),
+    ),
+                    Text(
+                      formatRupiah(reservasi.totalBayar),
+                      style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                      color: Color(0xFF7D2529),
+      ),
+    ),
+  ],
+),
+                    const SizedBox(height: 8),
+                    Text('Sudah dibayar: ${formatRupiah(reservasi.dibayar)}'),
+                    Text('Sisa di restoran: ${formatRupiah(reservasi.totalBayar - reservasi.dibayar)}'),
                     if (reservasi.catatan.isNotEmpty) ...[
                       const SizedBox(height: 12),
                       Align(
